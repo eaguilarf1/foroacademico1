@@ -1,0 +1,110 @@
+% main.tex
+\documentclass[11pt]{article}
+\usepackage{pepadun}
+
+% Metadata dokumen
+\title{Buenas prácticas en desarrollo de aplicaciones reactivas}
+\author{%
+    \begin{tabular}{c}
+        \textsuperscript{}Universidad Mariano Gálvez de Guatemala, \\
+        \textsuperscript{}Ingeniería en sistemas de información \\
+        \textsuperscript{}Seminario de tecnologías de información \\[6pt]
+        \textsuperscript{}Edward Alexander Aguilar Flores\\
+        \textsuperscript{}7690-21-7651 \\ 
+    \end{tabular}%
+}
+\date{} % Hapus tanggal otomatis
+
+\begin{document}
+
+\maketitle
+
+\section{INTRODUCCIÓN}
+
+Las aplicaciones reactivas son sistemas de software diseñados para responder de manera eficiente, flexible y escalable a una gran cantidad de eventos, datos o interacciones en tiempo real. Este enfoque se basa en la programación asincrónica, orientada a eventos y no bloqueante, lo cual permite que el sistema mantenga un alto rendimiento incluso bajo cargas elevadas.
+
+Las aplicaciones reactivas no son aplicaciones estándar; son difíciles de desarrollar. Están diseñadas para reaccionar a los cambios en su entorno sin necesidad de código nuevo, lo cual supone una tarea ardua. Además, se basan en principios y técnicas que no son nuevos, pero que apenas ahora se están generalizando.
+
+\section{APLICACIONES REACTIVAS}
+
+El desarrollo de aplicaciones reactivas ha cobrado gran relevancia en la actualidad debido a la necesidad de construir sistemas más resilientes, escalables y responsivos. Estas aplicaciones están diseñadas para responder de forma no bloqueante a eventos, aprovechando la asincronía y el flujo continuo de datos. Para lograr esto de manera eficiente, se deben seguir una serie de buenas prácticas que garanticen tanto el rendimiento como la mantenibilidad del sistema.
+
+Entre las buenas prácticas más destacadas se encuentran la programación orientada a eventos, el uso de streams de datos asincrónicos, y el respeto a los principios del Manifiesto Reactivo: responsividad, resiliencia, elasticidad y orientación a mensajes. Para ello, tecnologías como ReactiveX, Project Reactor, y RxJS ofrecen bibliotecas robustas que facilitan la implementación de flujos reactivos en diversos lenguajes como Java, JavaScript y Kotlin.
+
+Además, es fundamental mantener una separación de responsabilidades clara, implementar mecanismos de retropresión para evitar saturación, y utilizar patrones como Circuit Breaker, Retry, y Fallback para incrementar la tolerancia a fallos. También se recomienda realizar pruebas de rendimiento específicas como pruebas de carga y estrés para verificar el comportamiento bajo demanda concurrente.
+
+Desde el punto de vista del diseño, adoptar arquitecturas como Microservicios reactivos, junto a herramientas como Spring WebFlux o Akka, permite construir sistemas distribuidos que aprovechan al máximo los beneficios del modelo reactivo.
+
+Finalmente, es clave promover una documentación clara de los flujos reactivos, así como una capacitación constante del equipo de desarrollo para comprender los desafíos asociados al enfoque no bloqueante, evitando errores comunes como el "callback hell" o la falta de control de errores asíncronos.
+
+\section{BUENAS PRACTICAS}
+
+En el desarrollo de aplicaciones reactivas, es crucial seguir buenas prácticas para asegurar un código limpio, eficiente y mantenible. Esto implica diseñar componentes reutilizables, manejar eficientemente el estado y los efectos secundarios, optimizar el rendimiento y garantizar la seguridad. Además, es fundamental adoptar una mentalidad de desarrollo iterativo e incremental, adaptándose a los cambios y mejorando continuamente la aplicación. 
+
+\subsection{Diseño de componentes}
+
+Componentes reutilizables: Crea componentes pequeños y de única responsabilidad que puedan ser reutilizados en diferentes partes de la aplicación, facilitando el mantenimiento y reduciendo la duplicación de código.
+
+Componentes stateless: Prefiere componentes basados en funciones que gestionen su estado a través de hooks, en lugar de componentes de clase, lo que simplifica la lógica y facilita las pruebas.
+
+Separación de preocupaciones: Divide la aplicación en componentes lógicos, cada uno con su propia responsabilidad, para facilitar la comprensión y el mantenimiento del código.
+
+\subsection{Manejo de errores}
+
+Componentes de error: Implementa componentes de error para capturar errores inesperados y mostrarlos de forma elegante al usuario, evitando que la aplicación se bloquee. 
+
+Manejo de errores en efectos secundarios: Implementa un manejo de errores adecuado en las solicitudes a la API y otras operaciones asíncronas para evitar que la aplicación se quede en un estado inconsistente. 
+
+\subsection{Seguridad}
+
+Validación de datos: Valida los datos recibidos de la API y de los usuarios para evitar vulnerabilidades de seguridad. 
+
+Autenticación y autorización: Implementa mecanismos de autenticación y autorización adecuados para proteger los recursos de la aplicación. 
+
+Conexiones seguras: Utiliza protocolos seguros para las conexiones a la API y evita el uso de bibliotecas de terceros inseguras. 
+
+\subsection{Desarrollo incremental}
+
+Desarrollo incremental: Divide la aplicación en pequeñas funcionalidades y desarrolla cada una de ellas de forma incremental, probando y ajustando a medida que avanzas. 
+
+Refactorización continua: Refactoriza el código de forma continua para mejorar su calidad, legibilidad y mantenibilidad. 
+
+Adaptación a los cambios: Acepta que las necesidades de la aplicación pueden cambiar con el tiempo y adapta el código en consecuencia, manteniendo la flexibilidad y la escalabilidad. 
+
+\subsection{Diseño orientado a flujos de datos}
+
+Se debe diseñar la aplicación pensando en la transformación y manejo de flujos continuos de eventos. El uso de operadores como map, filter, flatMap, merge, zip en RxJS o Reactor permite una programación más declarativa y controlada.
+
+\subsection{Implementación de retropresión}
+
+Es fundamental aplicar mecanismos que permitan al consumidor de un flujo de datos controlar el ritmo de recepción. Esto evita la saturación del sistema cuando se producen datos más rápido de lo que pueden ser procesados.
+
+\subsection{Buenas prácticas generales}
+
+Código limpio y legible: Escribe código limpio, bien documentado y fácil de entender, siguiendo las convenciones de estilo de tu equipo. 
+
+Pruebas exhaustivas: Realiza pruebas unitarias, de integración y funcionales para asegurar la calidad del código y evitar errores.
+
+Control de versiones: Utiliza un sistema de control de versiones para gestionar los cambios en el código y facilitar la colaboración. 
+
+Documentación: Documenta el código, los componentes y la arquitectura de la aplicación para facilitar el trabajo en equipo y el mantenimiento a largo plazo. 
+
+\section{RETOS COMUNES}
+
+A pesar de sus ventajas, las aplicaciones reactivas presentan desafíos que requieren experiencia técnica:
+
+Curva de aprendizaje: El cambio de paradigma desde la programación imperativa requiere un cambio mental significativo.
+
+Gestión de errores: Si no se maneja correctamente, los errores pueden propagarse silenciosamente o causar pérdida de eventos.
+
+Callback hell y sobreuso de operadores: Un mal diseño puede llevar a flujos complejos e ilegibles.
+
+
+\section{CONCLUSIÓN}
+
+Se concluye que el desarrollo de aplicaciones reactivas proporciona una buena base para enfrentar los retos actuales de rendimiento, concurrencia y escalabilidad que enfrentan los sistemas modernos. Este enfoque se alinea con los principios del Manifiesto Reactivo, permitiendo construir sistemas responsivos, resilientes, elásticos y orientados a mensajes.
+
+La adopción de buenas prácticas es importante para lograr implementaciones exitosas. Entre estas se destacan: el uso correcto de flujos de datos asincrónicos, la aplicación de mecanismos de retropresión, la implementación de patrones de resiliencia, la separación clara de responsabilidades, y el monitoreo constante del comportamiento del sistema.
+
+En conclusión, las aplicaciones reactivas representan una evolución en el desarrollo de software, y su uso adecuado puede marcar una diferencia significativa en la capacidad de respuesta, estabilidad y escalabilidad de los sistemas distribuidos actuales.
+\end{document}
